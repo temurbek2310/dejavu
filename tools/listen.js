@@ -1,0 +1,15 @@
+// Dev check, run in the page: renders the soundtrack offline and draws what it contains.
+export async function listen(from = 0, len = 43, solo = null) {
+  const D = window.dejavu, sr = 32000, c = new OfflineAudioContext(2, sr * len, sr), s = new D.snd.constructor(); s.start(c); s.out.gain.cancelScheduledValues(0); s.out.gain.setValueAtTime(.95, 0);
+  if (solo) for (const k of Object.keys(s.wind)) { if (solo === 'nowind') s.wind[k].pan.disconnect(); }
+  const f = 1 / 60; for (let t = from; t < from + len - .3; t += f) s.frame(t, t + f, 4, true, D.state(t + f), D.state(t + f + 4), t + f - from);
+  const b = await c.startRendering(), L = b.getChannelData(0), R = b.getChannelData(1), N = L.length, rows = []; let pk = 0, clip = 0;
+  for (let a = 0; a + sr / 2 <= N; a += sr / 2) { let e = 0, p = 0; for (let i = a; i < a + sr / 2; i++) { const v = (L[i] + R[i]) / 2; e += v * v; p = Math.max(p, Math.abs(L[i]), Math.abs(R[i])); if (Math.abs(L[i]) > .999) clip++; } pk = Math.max(pk, p); rows.push([from + a / sr, +(10 * Math.log10(e / (sr / 2) + 1e-12)).toFixed(0), +(20 * Math.log10(p + 1e-9)).toFixed(0)]); }
+  return { L, R, sr, rows, pk, clip, from, len };
+}
+export function draw({ L, sr, from, len }) {
+  const W = 1240, H = 560, n = 2048, cv = document.createElement('canvas'); cv.id = 'spec'; cv.width = W; cv.height = H + 24; cv.style = 'position:fixed;left:20px;top:20px;z-index:99;background:#000'; document.getElementById('spec')?.remove(); document.body.append(cv); const g = cv.getContext('2d'), im = g.createImageData(W, H), re = new Float32Array(n), io = new Float32Array(n);
+  for (let x = 0; x < W; x++) { const a = Math.floor(x / W * (L.length - n)); for (let i = 0; i < n; i++) { re[i] = L[a + i] * (.5 - .5 * Math.cos(2 * Math.PI * i / n)); io[i] = 0; } for (let i = 1, j = 0; i < n; i++) { let b = n >> 1; for (; j & b; b >>= 1) j ^= b; j ^= b; if (i < j) [re[i], re[j]] = [re[j], re[i]]; } for (let s = 2; s <= n; s <<= 1) { const w = -2 * Math.PI / s; for (let i = 0; i < n; i += s) for (let k = 0; k < s / 2; k++) { const c = Math.cos(w * k), q = Math.sin(w * k), p = i + k, r = p + s / 2, a = re[r] * c - io[r] * q, b = re[r] * q + io[r] * c; re[r] = re[p] - a; io[r] = io[p] - b; re[p] += a; io[p] += b; } }
+    for (let y = 0; y < H; y++) { const fr = 30 * Math.pow(400, 1 - y / H), k = Math.max(1, fr / sr * n), k0 = Math.floor(k), m = Math.hypot(re[k0], io[k0]) * (1 - k + k0) + Math.hypot(re[k0 + 1], io[k0 + 1]) * (k - k0), d = Math.max(0, Math.min(1, (20 * Math.log10(m / n * 4 + 1e-9) + 95) / 85)), o = (y * W + x) * 4; im.data[o] = 255 * Math.min(1, d * 1.8); im.data[o + 1] = 255 * Math.max(0, d * 1.7 - .6); im.data[o + 2] = 255 * Math.max(0, .5 * Math.sin(d * 3.1) + (d > .8 ? (d - .8) * 4 : 0)); im.data[o + 3] = 255; } }
+  g.putImageData(im, 0, 0); g.fillStyle = '#fff'; g.font = '12px sans-serif'; for (let t = 0; t < len; t += len > 20 ? 2 : .5) g.fillText(+(from + t).toFixed(1), t / len * W, H + 16); for (const q of [60, 120, 250, 500, 1000, 2000, 4000, 8000]) g.fillText(q, 2, H * (1 - Math.log(q / 30) / Math.log(400)));
+}
