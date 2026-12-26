@@ -1,8 +1,10 @@
 <div align="center">
 
-<img src="docs/banner.webp" width="100%" alt="Déjà vu. A dark room at dusk: red tulips, a cup of tea and a lit candle stand in front of a large gilt mirror.">
+<a href="https://temurbek2310.github.io/dejavu/"><img src="docs/banner.webp" width="100%" alt="Déjà vu. A dark room at dusk: red tulips, a cup of tea and a lit candle stand in front of a large gilt mirror."></a>
 
 **A 3D horror piece for the browser. One dark room, one mirror, and the mirror is four seconds early.**
+
+### [Enter the room](https://temurbek2310.github.io/dejavu/)
 
 ![Three.js](https://img.shields.io/badge/Three.js-1b1511?style=flat-square&logo=threedotjs&logoColor=e9c98a)
 ![WebGL 2](https://img.shields.io/badge/WebGL_2-1b1511?style=flat-square&logo=webgl&logoColor=e9c98a)
@@ -28,11 +30,12 @@ Whatever the mirror shows, the room repeats a few seconds later. A petal falls t
 
 ## Open it
 
-1. [Download the project](https://github.com/temurbek2310/dejavu/archive/refs/heads/main.zip) and unzip it.
-2. Double-click **`dejavu.html`**.
-3. Choose **Enter with sound** or **Enter in silence**.
+**[Open it in your browser](https://temurbek2310.github.io/dejavu/)**, then choose **Enter with sound** or **Enter in silence**. It needs a browser with WebGL 2, and it is best in the dark, with headphones.
 
-There is nothing to install. It needs a browser with WebGL 2, and it is best in the dark, with headphones.
+To keep a copy that opens by double-clicking:
+
+1. [Download the project](https://github.com/temurbek2310/dejavu/archive/refs/heads/main.zip) and unzip it.
+2. Double-click **`dejavu.html`**. There is nothing to install.
 
 ## In the room
 
@@ -90,10 +93,10 @@ You need [Node.js](https://nodejs.org).
 ```bash
 npm install
 npm run dev      # serves the piece at http://localhost:5178
-npm run build    # packs src/ and index.html into dejavu.html
+npm run build    # packs src/ and index.html into dejavu.html and docs/index.html
 ```
 
-Run `npm run build` after each change, because the page you open is the packed one.
+Run `npm run build` after each change, because the page you open is the packed one. The live site is `docs/index.html`, so it updates when you push to `main`.
 
 | To change | Edit |
 |---|---|
@@ -123,6 +126,10 @@ Two helpers are useful in the dev page: `tools/look.js` jumps to any moment and 
 ## Credits
 
 Built with [three.js](https://threejs.org) and packed with [esbuild](https://esbuild.github.io). Set in [Imbue](https://fonts.google.com/specimen/Imbue) and [Ysabeau](https://fonts.google.com/specimen/Ysabeau) from Google Fonts.
+
+## Licence
+
+The code is available under the [MIT License](LICENSE). Three.js and the typefaces keep their own licences.
 
 <br>
 
