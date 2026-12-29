@@ -68,14 +68,7 @@ One round lasts 42 seconds, then begins again. It doesn't stay the same.
 
 **The future is only a different number.** Everything in the room is calculated from the time alone: the petal, the pendulum, the flame, the door. To draw the mirror, the piece asks for the same room a few seconds later and shows that moment from behind the glass.
 
-```mermaid
-flowchart LR
-    T["Time now"] --> R["Room at this moment"]
-    T --> L["+ 4 seconds"] --> M["Room at the later moment"]
-    M --> G["Seen in the mirror"]
-    R --> F["Final picture"]
-    G --> F
-```
+<img src="docs/how-it-works.svg" width="100%" alt="Diagram: the time now draws the room now. The time now plus four seconds draws the room later, which appears in the mirror. Together they make what you see.">
 
 | Part | How it is made |
 |---|---|
